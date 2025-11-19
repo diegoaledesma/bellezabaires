@@ -1,0 +1,23 @@
+# PSR-4 Structure - Root .htaccess
+# Redirige todas las peticiones al directorio public_html/
+
+RewriteEngine On
+
+# Si la petición no es para un archivo o directorio existente
+# y no es para el directorio public_html/, redirigir a public_html/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/public_html/
+RewriteRule ^(.*)$ public_html/$1 [L]
+
+# Permitir acceso directo a public_html/
+RewriteCond %{REQUEST_URI} ^/public_html/
+RewriteRule ^public_html/(.*)$ public_html/$1 [L]
+
+# Seguridad: Prevenir acceso a directorios sensibles
+<IfModule mod_rewrite.c>
+    RewriteRule ^(config|src|vendor|system)/ - [F,L]
+</IfModule>
+
+# Prevenir listado de directorios
+Options -Indexes

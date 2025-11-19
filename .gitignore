@@ -1,0 +1,39 @@
+# Dependencias de Composer
+/vendor/
+/composer.lock
+
+# Archivos de configuración sensibles
+/config/config.production.php
+
+# Logs
+/logs/
+*.log
+
+# Archivos temporales
+*.tmp
+*.temp
+*.cache
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Archivos de prueba
+test-*.php
+debug*.php
+
+# Uploads (mantener estructura pero no archivos)
+/public_html/assets/uploads/*
+!/public_html/assets/uploads/.htaccess
+
+# Composer
+composer.phar
+composer-setup.php

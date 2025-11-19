@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * Configuración de producción
+ * 
+ * Copiar este archivo a config.production.php y ajustar valores
+ * 
+ * @package App\Config
+ */
+
+// Desactivar display de errores en producción
+ini_set('display_errors', '0');
+ini_set('display_startup_errors', '0');
+error_reporting(E_ALL);
+ini_set('log_errors', '1');
+ini_set('error_log', __DIR__ . '/../logs/php-errors.log');
+
+// Configuración de base de datos (usar variables de entorno en producción)
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_USER', getenv('DB_USER') ?: '');
+define('DB_PASS', getenv('DB_PASS') ?: '');
+define('DB_NAME', getenv('DB_NAME') ?: '');
+
+define('SITE_URL', 'https://bellezabaires.com.ar/profesionales');
+define('UPLOADS_PATH', __DIR__ . '/../public/uploads/');
+define('UPLOADS_URL', SITE_URL . '/uploads/');
+
+define('EMAIL_FROM', 'info@bellezabaires.com.ar');
+define('EMAIL_NAME', 'Belleza Baires');
+
+date_default_timezone_set('America/Argentina/Buenos_Aires');
+
